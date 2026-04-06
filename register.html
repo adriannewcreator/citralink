@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CitraLink - Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <!-- Auth Loading Overlay -->
+    <div id="authLoadingOverlay" class="auth-loading-overlay">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Verifying session...</p>
+    </div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1>Register</h1>
+                <p>Create your CitraLink account</p>
+            </div>
+
+            <form class="login-form" id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input 
+                            type="email" 
+                            id="registerEmail" 
+                            name="registerEmail" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPhone">Phone Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input 
+                            type="tel" 
+                            id="registerPhone" 
+                            name="registerPhone" 
+                            value="+62"
+                            placeholder="Enter your phone number"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input 
+                            type="password" 
+                            id="registerPassword" 
+                            name="registerPassword" 
+                            placeholder="Create a password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            placeholder="Confirm your password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectCluster">Cluster</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <select id="selectCluster" name="selectCluster" required>
+                            <option value="" disabled selected>Select your cluster</option>
+                            <option value="Akasia (Blok U)">Akasia (Blok U)</option>
+                            <option value="Agave (Blok I)">Agave (Blok I)</option>
+                            <option value="Anyelir (Blok AE)">Anyelir (Blok AE)</option>
+                            <option value="Amarilis (Blok AR)">Amarilis (Blok AR)</option>
+                            <option value="Aster (Blok AS)">Aster (Blok AS)</option>
+                            <option value="Azalea (Blok AF)">Azalea (Blok AF)</option>
+                            <option value="Bougenville (Blok AI)">Bougenville (Blok AI)</option>
+                            <option value="Bunga (Blok D)">Bunga (Blok D)</option>
+                            <option value="Bunga (Blok E)">Bunga (Blok E)</option>
+                            <option value="Cattleya (Blok AV)">Cattleya (Blok AV)</option>
+                            <option value="Cendana (Blok J)">Cendana (Blok J)</option>
+                            <option value="Cerbera (Blok DC)">Cerbera (Blok DC)</option>
+                            <option value="Chrysant (Blok CA)">Chrysant (Blok CA)</option>
+                            <option value="Cordia (Blok DD)">Cordia (Blok DD)</option>
+                            <option value="Dahlia (Blok DB)">Dahlia (Blok DB)</option>
+                            <option value="Damar (Blok CF)">Damar (Blok CF)</option>
+                            <option value="Edelweiss (Blok BB)">Edelweiss (Blok BB)</option>
+                            <option value="Ebony (Blok CE)">Ebony (Blok CE)</option>
+                            <option value="Freesia (Blok BI)">Freesia (Blok BI)</option>
+                            <option value="Gardenia (Blok AP)">Gardenia (Blok AP)</option>
+                            <option value="Graha Kartika (Blok AT)">Graha Kartika (Blok AT)</option>
+                            <option value="Grand Cempaka (Blok F)">Grand Cempaka (Blok F)</option>
+                            <option value="Heliconia (Blok AG)">Heliconia (Blok AG)</option>
+                            <option value="Hijau (Blok N)">Hijau (Blok N)</option>
+                            <option value="Jasmine (Blok BD)">Jasmine (Blok BD)</option>
+                            <option value="Lavender (Blok AC)">Lavender (Blok AC)</option>
+                            <option value="Lantana (Blok CD)">Lantana (Blok CD)</option>
+                            <option value="Mahoni (Blok T)">Mahoni (Blok T)</option>
+                            <option value="Magnolia (Blok DA)">Magnolia (Blok DA)</option>
+                            <option value="Matoa (Blok CC)">Matoa (Blok CC)</option>
+                            <option value="Menteng (Blok A)">Menteng (Blok A)</option>
+                            <option value="Menteng (Blok B)">Menteng (Blok B)</option>
+                            <option value="Orchid (Blok BE)">Orchid (Blok BE)</option>
+                            <option value="Palem (Blok S)">Palem (Blok S)</option>
+                            <option value="Permai (Blok O)">Permai (Blok O)</option>
+                            <option value="Pinus (Blok Q)">Pinus (Blok Q)</option>
+                            <option value="Raflessia (Blok AY)">Raflessia (Blok AY)</option>
+                            <option value="Rasamala (Blok Z)">Rasamala (Blok Z)</option>
+                            <option value="Ravenia (Blok AQ)">Ravenia (Blok AQ)</option>
+                            <option value="Rosemary (Blok BC)">Rosemary (Blok BC)</option>
+                            <option value="Rosella (Blok AW)">Rosella (Blok AW)</option>
+                            <option value="Salvia (Blok AZ)">Salvia (Blok AZ)</option>
+                            <option value="Sakura (Blok BG)">Sakura (Blok BG)</option>
+                            <option value="Teratai (Blok CG)">Teratai (Blok CG)</option>
+                            <option value="Tectona (Blok CB)">Tectona (Blok CB)</option>
+                            <option value="Tulip (Blok BK)">Tulip (Blok BK)</option>
+                            <option value="Vignolia (Blok AH)">Vignolia (Blok AH)</option>
+                            <option value="Viola (Blok BJ)">Viola (Blok BJ)</option>
+                            <option value="Widelia (Blok G)">Widelia (Blok G)</option>
+                            <option value="Wijaya Kusuma (Blok K)">Wijaya Kusuma (Blok K)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="houseNumber">House Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-hashtag"></i>
+                        <input 
+                            type="text" 
+                            id="houseNumber" 
+                            name="houseNumber" 
+                            placeholder="Enter house number"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </form>
+
+            <div class="qr-section">
+                <p class="qr-text">Already have an account? <a href="index.html">Login here</a></p>
+            </div>
+
+            <div class="login-footer">
+                <p>© 2026 Citra Indah City. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

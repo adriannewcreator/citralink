@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CitraLink - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Auth Loading Overlay -->
+    <div id="authLoadingOverlay" class="auth-loading-overlay">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Verifying session...</p>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-home"></i>
+            </div>
+            <h2>CitraLink</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <ul>
+                <li><a href="#" class="menu-item active" data-section="dashboard"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="#" class="menu-item" data-section="profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+                <li><a href="#" class="menu-item" data-section="house"><i class="fas fa-building"></i> House Info</a></li>
+                <li><a href="#" class="menu-item" data-section="documents"><i class="fas fa-file-alt"></i> Documents</a></li>
+                <li><a href="#" class="menu-item" data-section="payments"><i class="fas fa-credit-card"></i> Payments</a></li>
+                <li><a href="#" class="menu-item" data-section="construction"><i class="fas fa-hard-hat"></i> Construction</a></li>
+                <li><a href="#" class="menu-item" data-section="complaints"><i class="fas fa-comments"></i> Complaints</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <nav class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h3 id="pageTitle">Dashboard</h3>
+            </div>
+            <div class="topbar-right">
+                <div class="user-info">
+                    <img src="https://via.placeholder.com/40" alt="User Avatar" class="avatar">
+                    <span id="userNameTop">Person 1</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="content-wrapper">
+
+            <!-- ===== DASHBOARD SECTION ===== -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2 id="welcomeText">Welcome, Person 1! 👋</h2>
+                    <p>Here's your housing portal overview</p>
+                </div>
+
+                <!-- Welcome Info -->
+                <div class="info-card fun-fact">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <h4>Did you know?</h4>
+                        <p>Citra Indah City has been providing quality housing solutions since 2010, with over 5,000+ satisfied residents living in our modern communities.</p>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="cards-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon house-status">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>House Status</h4>
+                            <p class="stat-value">Active</p>
+                            <p id="summaryHouseDetail" class="stat-detail">Cluster D - Unit 45</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon payment-status">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Payment Status</h4>
+                            <p class="stat-value">Paid</p>
+                            <p class="stat-detail">Up to date • Mar 2026</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon construction-status">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Construction Progress</h4>
+                            <p class="stat-value">75%</p>
+                            <p class="stat-detail">On track • Est. May 2026</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon complaints-status">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Open Requests</h4>
+                            <p class="stat-value">1</p>
+                            <p class="stat-detail">Pending response</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PROFILE SECTION ===== -->
+            <section id="profile" class="section">
+                <div class="section-header">
+                    <h2>My Profile</h2>
+                    <p>Your personal information</p>
+                </div>
+
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large">
+                            <img src="https://via.placeholder.com/120" alt="Profile">
+                        </div>
+                        <h3 id="profileNameTitle">Person 1</h3>
+                        <p class="profile-role">Homeowner</p>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="detail-group">
+                            <label>Full Name</label>
+                            <p id="profileFullName">Person 1</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>House Number</label>
+                            <p id="profileHouseNumber">D-45</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Cluster</label>
+                            <p id="profileCluster">Cluster D - Elite Residence</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Email</label>
+                            <p id="profileEmail">person1@email.com</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Phone Number</label>
+                            <p id="profilePhone">+62 812 3456 7890</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Member Since</label>
+                            <p>January 15, 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== HOUSE INFO SECTION ===== -->
+            <section id="house" class="section">
+                <div class="section-header">
+                    <h2>House Information</h2>
+                    <p>Details about your property</p>
+                </div>
+
+                <div class="house-info-container">
+                    <div class="house-info-card">
+                        <h3>Property Address</h3>
+                        <p id="propertyAddressText">Jl. Citra Indah Boulevard, Block D No. 45<br>
+                           Jakarta Timur, 13920<br>
+                           Indonesia</p>
+                    </div>
+
+                    <div class="house-image-container">
+                        <h3>House Image</h3>
+                        <img src="images/house.jpeg" alt="House" class="house-image">
+                    </div>
+
+                    <div class="house-specs">
+                        <h3>Property Specifications</h3>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-vector-square"></i>
+                                <div>
+                                    <label>Land Area</label>
+                                    <p>500 m²</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-home"></i>
+                                <div>
+                                    <label>Building Area</label>
+                                    <p>350 m²</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-door-open"></i>
+                                <div>
+                                    <label>Bedrooms</label>
+                                    <p>4</p>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-bath"></i>
+                                <div>
+                                    <label>Bathrooms</label>
+                                    <p>3</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floor-plan-container">
+                        <h3>Floor Plan</h3>
+                        <img src="images/denah.jpeg" alt="Floor Plan" class="floor-plan">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== DOCUMENTS SECTION ===== -->
+            <section id="documents" class="section">
+                <div class="section-header">
+                    <h2>Documents</h2>
+                    <p>Important property documents</p>
+                </div>
+
+                <div class="documents-list">
+                    <div class="document-item">
+                        <div class="document-info">
+                            <i class="fas fa-file-pdf"></i>
+                            <div>
+                                <h4>BAST (Serah Terima)</h4>
+                                <p>Building Handover Certificate - March 15, 2023</p>
+                            </div>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn-secondary btn-sm" onclick="alert('Document viewed')"><i class="fas fa-eye"></i> View</button>
+                            <button class="btn-primary btn-sm" onclick="alert('Document downloading...')"><i class="fas fa-download"></i> Download</button>
+                        </div>
+                    </div>
+
+                    <div class="document-item">
+                        <div class="document-info">
+                            <i class="fas fa-file-pdf"></i>
+                            <div>
+                                <h4>Certificate of Ownership</h4>
+                                <p>Legal ownership document - May 20, 2023</p>
+                            </div>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn-secondary btn-sm" onclick="alert('Document viewed')"><i class="fas fa-eye"></i> View</button>
+                            <button class="btn-primary btn-sm" onclick="alert('Document downloading...')"><i class="fas fa-download"></i> Download</button>
+                        </div>
+                    </div>
+
+                    <div class="document-item">
+                        <div class="document-info">
+                            <i class="fas fa-file-pdf"></i>
+                            <div>
+                                <h4>Property Tax Document</h4>
+                                <p>Annual tax certificate - January 10, 2026</p>
+                            </div>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn-secondary btn-sm" onclick="alert('Document viewed')"><i class="fas fa-eye"></i> View</button>
+                            <button class="btn-primary btn-sm" onclick="alert('Document downloading...')"><i class="fas fa-download"></i> Download</button>
+                        </div>
+                    </div>
+
+                    <div class="document-item">
+                        <div class="document-info">
+                            <i class="fas fa-file-pdf"></i>
+                            <div>
+                                <h4>Utility Registration</h4>
+                                <p>Water & electricity account - March 1, 2023</p>
+                            </div>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn-secondary btn-sm" onclick="alert('Document viewed')"><i class="fas fa-eye"></i> View</button>
+                            <button class="btn-primary btn-sm" onclick="alert('Document downloading...')"><i class="fas fa-download"></i> Download</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PAYMENTS SECTION ===== -->
+            <section id="payments" class="section">
+                <div class="section-header">
+                    <h2>Payments</h2>
+                    <p>Manage your utilities and fees</p>
+                </div>
+
+                <div class="payments-container">
+                    <div class="payment-card paid">
+                        <div class="payment-header">
+                            <div class="payment-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>Electricity (PLN)</h4>
+                                <p>Rp 450,000</p>
+                            </div>
+                        </div>
+                        <div class="payment-status-badge">
+                            <i class="fas fa-check-circle"></i> Paid
+                        </div>
+                        <p class="payment-date">Last paid: March 15, 2026</p>
+                    </div>
+
+                    <div class="payment-card paid">
+                        <div class="payment-header">
+                            <div class="payment-icon">
+                                <i class="fas fa-droplet"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>Water (PAM)</h4>
+                                <p>Rp 200,000</p>
+                            </div>
+                        </div>
+                        <div class="payment-status-badge">
+                            <i class="fas fa-check-circle"></i> Paid
+                        </div>
+                        <p class="payment-date">Last paid: March 12, 2026</p>
+                    </div>
+
+                    <div class="payment-card unpaid">
+                        <div class="payment-header">
+                            <div class="payment-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>Maintenance Fee (IPL)</h4>
+                                <p>Rp 1,500,000</p>
+                            </div>
+                        </div>
+                        <div class="payment-status-badge unpaid-badge">
+                            <i class="fas fa-times-circle"></i> Unpaid
+                        </div>
+                        <p class="payment-date">Due: April 5, 2026</p>
+                        <button class="btn-primary btn-sm payment-btn">Pay Now</button>
+                    </div>
+
+                    <div class="payment-card paid">
+                        <div class="payment-header">
+                            <div class="payment-icon">
+                                <i class="fas fa-trash"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>Waste Management</h4>
+                                <p>Rp 100,000</p>
+                            </div>
+                        </div>
+                        <div class="payment-status-badge">
+                            <i class="fas fa-check-circle"></i> Paid
+                        </div>
+                        <p class="payment-date">Last paid: March 10, 2026</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CONSTRUCTION PROGRESS SECTION ===== -->
+            <section id="construction" class="section">
+                <div class="section-header">
+                    <h2>Construction Progress</h2>
+                    <p>Community development status</p>
+                </div>
+
+                <div class="construction-container">
+                    <div class="progress-section">
+                        <h3>Overall Completion</h3>
+                        <div class="progress-wrapper">
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 75%">
+                                    <span class="progress-text">75%</span>
+                                </div>
+                            </div>
+                            <p class="progress-detail">Estimated completion: May 30, 2026</p>
+                        </div>
+
+                        <div class="phases-grid">
+                            <div class="phase-item completed">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Phase 1</h4>
+                                <p>Foundation & Infrastructure</p>
+                            </div>
+                            <div class="phase-item completed">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Phase 2</h4>
+                                <p>Structure & Walls</p>
+                            </div>
+                            <div class="phase-item in-progress">
+                                <i class="fas fa-spinner"></i>
+                                <h4>Phase 3</h4>
+                                <p>Finishing & Interior</p>
+                            </div>
+                            <div class="phase-item pending">
+                                <i class="fas fa-circle"></i>
+                                <h4>Phase 4</h4>
+                                <p>Landscaping & Amenities</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="construction-image">
+                        <img src="https://via.placeholder.com/600x400?text=Construction+Progress" alt="Construction">
+                    </div>
+
+                    <div class="construction-timeline">
+                        <h3>Timeline</h3>
+                        <div class="timeline-item">
+                            <div class="timeline-marker completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>January 2023</h4>
+                                <p>Project Kickoff</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>September 2023</h4>
+                                <p>Structure Complete</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker in-progress">
+                                <i class="fas fa-spinner"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>March 2026</h4>
+                                <p>Finishing Phase (Current)</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker pending">
+                            </div>
+                            <div class="timeline-content">
+                                <h4>May 2026</h4>
+                                <p>Final Handover</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== COMPLAINTS / REQUESTS SECTION ===== -->
+            <section id="complaints" class="section">
+                <div class="section-header">
+                    <h2>Complaints & Requests</h2>
+                    <p>Submit and track your maintenance requests</p>
+                </div>
+
+                <div class="complaints-container">
+                    <!-- Form -->
+                    <div class="complaints-form-wrapper">
+                        <h3>Submit a New Request</h3>
+                        <form id="complaintsForm" class="complaints-form">
+                            <div class="form-group">
+                                <label for="complaintName">Your Name</label>
+                                <input 
+                                    type="text" 
+                                    id="complaintName" 
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="complaintType">Request Type</label>
+                                <select id="complaintType" required>
+                                    <option value="">-- Select Type --</option>
+                                    <option value="Maintenance">Maintenance & Repair</option>
+                                    <option value="Cleaning">Cleaning Service</option>
+                                    <option value="Security">Security Issue</option>
+                                    <option value="Utility">Utility Problem</option>
+                                    <option value="Complaint">General Complaint</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="complaintDesc">Description</label>
+                                <textarea 
+                                    id="complaintDesc" 
+                                    rows="5" 
+                                    placeholder="Describe your request in detail..."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Submit Request
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Complaints List -->
+                    <div class="complaints-list-wrapper">
+                        <h3>Your Requests</h3>
+                        <div id="complaintsList" class="complaints-list">
+                            <!-- Items will be added here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
