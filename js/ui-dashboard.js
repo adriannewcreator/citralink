@@ -17,8 +17,64 @@ export function setupDashboard(appState) {
     appState.complaints = complaints; // Perbarui state bersama
     renderComplaints(appState.complaints);
   });
+
+  // Ambil UID dari URL dan verifikasi
+  const urlParams = new URLSearchParams(window.location.search);
+  const userId = urlParams.get('uid'); // Mendapatkan UID dari URL
+
+  if (userId) {
+    // Verifikasi UID dengan Firestore sebelum login
+    verifyUIDInFirestore(userId);
+  } else {
+    // Jika UID tidak ditemukan di URL, redirect ke halaman login
+    window.location.href = "https://citraindahlink.vercel.app/login.html";
+  }
 }
 
+// Fungsi untuk memverifikasi UID di Firestore
+function verifyUIDInFirestore(uid) {
+  const db = firebase.firestore();
+  const usersRef = db.collection("users").doc(uid);
+
+  usersRef.get()
+    .then((doc) => {
+      if (doc.exists) {
+        // Jika user ditemukan di Firestore, lanjutkan login
+        console.log("User ditemukan di Firestore");
+        loginUserWithUID(uid);
+      } else {
+        // Jika user tidak ditemukan, redirect ke halaman login
+        console.log("User tidak ditemukan");
+        window.location.href = "https://citraindahlink.vercel.app/login.html";
+      }
+    })
+    .catch((error) => {
+      console.error("Error mendapatkan data pengguna: ", error);
+      // Jika ada kesalahan, redirect ke halaman login
+      window.location.href = "https://citraindahlink.vercel.app/login.html";
+    });
+}
+
+// Fungsi untuk login menggunakan UID
+function loginUserWithUID(uid) {
+  // Anda bisa memverifikasi UID di Firebase Authentication jika diperlukan
+  firebase.auth().signInWithCustomToken(uid)
+    .then((userCredential) => {
+      // Pengguna berhasil login
+      const user = userCredential.user;
+      console.log("Login berhasil, ID Pengguna: ", user.uid);
+      // Redirect ke halaman dashboard setelah login berhasil
+      window.location.href = "https://citraindahlink.vercel.app/dashboard.html";
+    })
+    .catch((error) => {
+      // Jika terjadi error (misalnya UID tidak valid)
+      console.error("Login gagal: ", error.message);
+      // Redirect ke halaman login jika gagal
+      window.location.href = "https://citraindahlink.vercel.app/login.html";
+    });
+}
+
+// Fungsi untuk memperbarui informasi pengguna di dashboard
 function updateUserInfo(user) {
   if (!user) return;
 
@@ -59,6 +115,7 @@ function updateUserInfo(user) {
     elements.propertyAddressText.textContent = address;
 }
 
+// Fungsi untuk setup navigasi di sidebar
 function setupNavigation() {
   const menuItems = document.querySelectorAll(".menu-item");
   const sections = document.querySelectorAll(".section");
@@ -87,6 +144,7 @@ function setupNavigation() {
   });
 }
 
+// Fungsi untuk setup form keluhan
 function setupComplaintsForm(currentUser) {
   const form = document.getElementById("complaintsForm");
   if (!form) return;
@@ -122,6 +180,7 @@ function setupComplaintsForm(currentUser) {
   });
 }
 
+// Fungsi untuk render keluhan
 function renderComplaints(complaints) {
   const complaintsList = document.getElementById("complaintsList");
   if (!complaintsList) return;
@@ -137,7 +196,7 @@ function renderComplaints(complaints) {
   complaints.forEach((complaint) => {
     const item = document.createElement("div");
     item.className = "complaint-item";
-    item.innerHTML = `
+    item.innerHTML = ` 
             <h4>${complaint.name}</h4>
             <span class="complaint-type">${complaint.type}</span>
             <p class="complaint-desc">${complaint.description}</p>
@@ -147,6 +206,7 @@ function renderComplaints(complaints) {
   });
 }
 
+// Fungsi untuk setup logout
 function setupLogout() {
   const logoutBtn = document.getElementById("logoutBtn");
   if (!logoutBtn) return;
@@ -160,6 +220,7 @@ function setupLogout() {
   });
 }
 
+// Fungsi untuk setup mobile menu
 function setupMobileMenu() {
   const menuToggle = document.getElementById("menuToggle");
   const sidebar = document.querySelector(".sidebar");
